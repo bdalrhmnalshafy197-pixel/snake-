@@ -1,0 +1,21 @@
+local workspace = game:GetService("Workspace")
+
+while true do
+	task.wait(0.5) -- ينتظر نصف ثانية قبل توليد كرة جديدة
+	
+	local food = Instance.new("Part")
+	food.Shape = Enum.PartType.Ball
+	food.Size = Vector3.new(2, 2, 2)
+	food.Material = Enum.Material.Neon
+	food.BrickColor = BrickColor.Random()
+	food.Anchored = true
+	food.CanCollide = false
+	
+	-- تحديد موقع عشوائي للطعام
+	local randomX = math.random(-100, 100)
+	local randomZ = math.random(-100, 100)
+	food.Position = Vector3.new(randomX, 2, randomZ)
+	
+	food.Parent = workspace
+    end
+    
